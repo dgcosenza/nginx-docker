@@ -61,9 +61,9 @@ A source-built **NGINX** (stable 1.30.x with **HTTP/3**, **Brotli**, and **PHP 8
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 90.8 MB, arm64: 264.8 MB` |
-| Last verified build (UTC) | `2026-11-28` |
-| Published multi-arch digest | `dgcosenza/nginx@sha256:9708eaec9e35827dabf07e591c0c6abf2221352952df3efdec3c2e772bc5778b` |
-| GHCR mirror | `ghcr.io/dgcosenza/nginx@sha256:9708eaec9e35827dabf07e591c0c6abf2221352952df3efdec3c2e772bc5778b` |
+| Last verified build (UTC) | `2026-11-29` |
+| Published multi-arch digest | `dgcosenza/nginx@sha256:d3c822d6f7281f277df896849c3d6faf8cad9068b5c391dfcd9cc240b98b83a4` |
+| GHCR mirror | `ghcr.io/dgcosenza/nginx@sha256:d3c822d6f7281f277df896849c3d6faf8cad9068b5c391dfcd9cc240b98b83a4` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (30 upstream-unfixed) |
 <!-- versions:end -->
