@@ -61,11 +61,11 @@ A source-built **NGINX** (stable 1.30.x with **HTTP/3**, **Brotli**, and **PHP 8
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 90.8 MB, arm64: 264.8 MB` |
-| Last verified build (UTC) | `2026-11-29` |
-| Published multi-arch digest | `dgcosenza/nginx@sha256:d3c822d6f7281f277df896849c3d6faf8cad9068b5c391dfcd9cc240b98b83a4` |
-| GHCR mirror | `ghcr.io/dgcosenza/nginx@sha256:d3c822d6f7281f277df896849c3d6faf8cad9068b5c391dfcd9cc240b98b83a4` |
+| Last verified build (UTC) | `2026-11-30` |
+| Published multi-arch digest | `dgcosenza/nginx@sha256:e871d19996f6be83b88d0f958d23c18ebef3d5ebbc3274711ac4758cbfe02fb1` |
+| GHCR mirror | `ghcr.io/dgcosenza/nginx@sha256:e871d19996f6be83b88d0f958d23c18ebef3d5ebbc3274711ac4758cbfe02fb1` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
-| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (30 upstream-unfixed) |
+| Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (29 upstream-unfixed) |
 <!-- versions:end -->
 
 ---
