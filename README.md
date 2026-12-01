@@ -33,7 +33,7 @@ A source-built **NGINX** (stable 1.30.x with **HTTP/3**, **Brotli**, and **PHP 8
 
 - **Docker Hub:** [`dgcosenza/nginx`](https://hub.docker.com/r/dgcosenza/nginx)
 - **GitHub Container Registry (GHCR):** [`ghcr.io/dgcosenza/nginx`](https://github.com/dgcosenza/nginx-docker/pkgs/container/nginx) (identical signed multi-arch digest)
-- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/nginx`](https://gitlab.com/dgcosenza/containers/container_registry) (identical signed digest)
+- **GitLab Container Registry:** [`registry.gitlab.com/dgcosenza/containers/nginx`](https://gitlab.com/dgcosenza/containers/container_registry/13089876) (identical signed digest)
 - **Source Repository:** [`dgcosenza/nginx-docker`](https://github.com/dgcosenza/nginx-docker)
 - **Upstream Projects:** [NGINX](https://nginx.org/) (2-clause BSD), [`google/ngx_brotli`](https://github.com/google/ngx_brotli) (2-clause BSD), [PHP 8.4](https://www.php.net/)
 - **Packaging License:** MIT (see [`LICENSE`](https://github.com/dgcosenza/nginx-docker/blob/main/LICENSE) and [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/nginx-docker/blob/main/THIRD-PARTY-NOTICES.md))
@@ -74,6 +74,8 @@ A source-built **NGINX** (stable 1.30.x with **HTTP/3**, **Brotli**, and **PHP 8
 
 ## Supported Tags
 
+Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/nginx`), **GHCR** (`ghcr.io/dgcosenza/nginx`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/nginx`).
+
 | Tag | Policy | Description |
 | --- | --- | --- |
 | `<version>-<YYYYMMDD>` (e.g. `1.30.8-20261124`) | **Immutable** | Date-stamped daily rebuild pinning the NGINX stable release and UTC build date. |
@@ -96,7 +98,7 @@ image: dgcosenza/nginx:latest@sha256:<digest>
 | `linux/amd64` | **Published & natively tested** | Built, smoke-tested, Dive-gated, Syft/Trivy/Grype-scanned, and Cosign-signed on native x86_64 CI runners. |
 | `linux/arm64` | **Published & natively tested** | Built, smoke-tested, Dive-gated, Syft/Trivy/Grype-scanned, and Cosign-signed on native ARM64 CI runners. |
 
-Identical multi-arch OCI manifest digests are published to **Docker Hub** and **GHCR** (`ghcr.io/dgcosenza/*`), accompanied by automated signed [GitHub Releases](https://github.com/dgcosenza/nginx-docker/releases).
+Identical multi-arch OCI manifest digests are published to **Docker Hub** (`dgcosenza/nginx`), **GHCR** (`ghcr.io/dgcosenza/nginx`), and **GitLab Container Registry** (`registry.gitlab.com/dgcosenza/containers/nginx`), accompanied by automated signed [GitHub Releases](https://github.com/dgcosenza/nginx-docker/releases).
 ---
 
 ## Quick Start
@@ -196,7 +198,7 @@ This image is designed as a drop-in replacement for existing `/config` volumes:
 
 ## Supply-Chain Verification
 
-Every published digest (multi-arch index and per-architecture manifests) on both Docker Hub and GHCR is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
+Every published digest (multi-arch index and per-architecture manifests) across Docker Hub, GHCR, and GitLab Container Registry is keyless-signed with **Sigstore Cosign** (GitHub OIDC), attested with **SPDX** and **CycloneDX** SBOMs, and backed by **SLSA Build L3** provenance (`actions/attest-build-provenance`).
 
 ### Verify image signature with Cosign
 
@@ -211,6 +213,12 @@ cosign verify \
   --certificate-identity-regexp="^https://github\.com/dgcosenza/nginx-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
   --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
   dgcosenza/nginx:latest
+
+# Or against GitLab Container Registry (identical digest):
+cosign verify \
+  --certificate-identity-regexp="^https://github\.com/dgcosenza/nginx-docker/\.github/workflows/daily\.yml@refs/heads/main$" \
+  --certificate-oidc-issuer="https://token.actions.githubusercontent.com" \
+  registry.gitlab.com/dgcosenza/containers/nginx:latest
 ```
 
 ### Verify SPDX / CycloneDX SBOM attestations and SLSA Build Provenance
@@ -270,7 +278,7 @@ docker buildx build \
 2. **No-cache rebuild:** Rebuilds `linux/amd64` with `--no-cache` on schedule, compiles NGINX + `ngx_brotli`, upgrades Debian 13 packages and PHP 8.4 security updates (`apt-get update && apt-get -y upgrade`), and generates an **SPDX SBOM** (`sbom.spdx.json`) and provenance artifact.
 3. **Vulnerability fix and gate:** Runs **Trivy** (table, JSON, SARIF upload, blocking `--ignore-unfixed` gate) and **Grype** (blocking `--only-fixed` gate, severity cutoff `negligible`), diffs findings against the previous scan to record resolved CVEs, and retains reports for 90 days.
 4. **Smoke test:** Runs [`tests/smoke.sh`](https://github.com/dgcosenza/nginx-docker/blob/main/tests/smoke.sh) to verify fresh `/config` initialization, `tini` PID 1, non-root `abc` NGINX and PHP-FPM workers, HTTPS 200, Brotli (`Content-Encoding: br`), PHP 8.4 execution, and a negative closed-port healthcheck test.
-5. **Publish:** On non-PR builds when Docker Hub secrets are configured, pushes `latest`, `<version>`, `<version>-<YYYYMMDD>`, and `sha-<short>` tags to Docker Hub and records the immutable digest.
+5. **Publish:** On non-PR builds when Docker Hub secrets are configured, publishes identical Cosign-signed `latest`, `<version>`, `<version>-<YYYYMMDD>`, and `sha-<short>` tags to Docker Hub, GHCR, and GitLab Container Registry and records the immutable digest.
 6. **Automated documentation sync:** Commits updated `versions.json`, the README `Current Versions` block, and a dated `CHANGELOG.md` entry via `github-actions[bot]` with `[skip ci]` when content changes, then syncs Docker Hub overview and short description via `peter-evans/dockerhub-description`.
 7. **Failure alerting:** If any step fails on `main` or a scheduled run, CI opens or updates a single GitHub issue labeled `ci-failure` with the failing job and run link, and automatically closes it on the next green run.
 
