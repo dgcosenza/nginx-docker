@@ -63,9 +63,9 @@ A source-built **NGINX** (stable 1.30.x with **HTTP/3**, **Brotli**, and **PHP 8
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 90.8 MB, arm64: 264.8 MB` |
 | Last verified build (UTC) | `2026-12-01` |
-| Published multi-arch digest | `dgcosenza/nginx@sha256:129e52de1773c140b1ece73abe55d1c6fde37ca54b6505481366e05783996c90` |
-| GHCR mirror | `ghcr.io/dgcosenza/nginx@sha256:129e52de1773c140b1ece73abe55d1c6fde37ca54b6505481366e05783996c90` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/nginx@sha256:129e52de1773c140b1ece73abe55d1c6fde37ca54b6505481366e05783996c90` |
+| Published multi-arch digest | `dgcosenza/nginx@sha256:6e8736bcc9a570e556fef0acac412286face941a36d2479213b6241a20821b46` |
+| GHCR mirror | `ghcr.io/dgcosenza/nginx@sha256:6e8736bcc9a570e556fef0acac412286face941a36d2479213b6241a20821b46` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/nginx@sha256:6e8736bcc9a570e556fef0acac412286face941a36d2479213b6241a20821b46` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (29 upstream-unfixed) |
 <!-- versions:end -->
