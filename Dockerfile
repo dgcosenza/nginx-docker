@@ -90,7 +90,7 @@ RUN set -eux; \
     rm -rf /out/var/log/nginx
 
 # ---- Stage 2: hardened Debian 13 (trixie-slim) NGINX + PHP 8.4 FPM runtime ----
-FROM ${DEBIAN_BASE} AS runtime
+FROM ${DEBIAN_BASE} AS runtime-root
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 ARG NGINX_VERSION
@@ -139,6 +139,20 @@ COPY defaults/ /defaults/
 COPY --chmod=0755 scripts/docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 
 RUN ldd /usr/sbin/nginx | tee /tmp/ldd.txt && ! grep -q 'not found' /tmp/ldd.txt && rm -f /tmp/ldd.txt
+
+# ---- Final stage: flattened rootfs (zero base-upgrade waste in Dive) ----
+FROM scratch AS runtime
+
+ARG NGINX_VERSION
+ARG NGX_BROTLI_COMMIT
+ARG BUILD_DATE=unknown
+ARG IMAGE_REVISION=""
+ARG IMAGE_SOURCE="https://github.com/dgcosenza/nginx-docker"
+
+# hadolint ignore=DL3067
+COPY --from=runtime-root / /
+
+ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 ENV PUID=1000 \
     PGID=1000 \
