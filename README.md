@@ -62,10 +62,10 @@ A source-built **NGINX** (stable 1.30.x with **HTTP/3**, **Brotli**, and **PHP 8
 | Base OS | `Debian 13.8 (trixie-slim)` |
 | Architectures | `linux/amd64, linux/arm64` |
 | Uncompressed size (per arch) | `amd64: 90.3 MB, arm64: 259.8 MB` |
-| Last verified build (UTC) | `2026-12-04` |
-| Published multi-arch digest | `dgcosenza/nginx@sha256:06e2f63ef4466dabf679571b5f98d203adf822b8d1a4d5b4c1db558bf045582e` |
-| GHCR mirror | `ghcr.io/dgcosenza/nginx@sha256:06e2f63ef4466dabf679571b5f98d203adf822b8d1a4d5b4c1db558bf045582e` |
-| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/nginx@sha256:06e2f63ef4466dabf679571b5f98d203adf822b8d1a4d5b4c1db558bf045582e` |
+| Last verified build (UTC) | `2026-12-05` |
+| Published multi-arch digest | `dgcosenza/nginx@sha256:954d6ac35960de90ac4a65e25ed1b6794447253962c0dbf1f76bce4a25fc4f56` |
+| GHCR mirror | `ghcr.io/dgcosenza/nginx@sha256:954d6ac35960de90ac4a65e25ed1b6794447253962c0dbf1f76bce4a25fc4f56` |
+| GitLab mirror | `registry.gitlab.com/dgcosenza/containers/nginx@sha256:954d6ac35960de90ac4a65e25ed1b6794447253962c0dbf1f76bce4a25fc4f56` |
 | Supply chain | Cosign OIDC signed + SPDX & CycloneDX SBOM attestations + SLSA Build L3 provenance |
 | Security gate (Trivy + Grype on SBOM) | **0 fixable findings of any severity** (27 upstream-unfixed) |
 <!-- versions:end -->
