@@ -3,21 +3,21 @@
   "upstream_name": "nginx/nginx",
   "upstream_license": "BSD-2-Clause",
   "packaging_license": "MIT",
-  "upstream_version": "1.30.8",
+  "upstream_version": "1.30.9",
   "upstream_commit": "",
-  "changelog_version": "1.30.8",
+  "changelog_version": "1.30.9",
   "architectures": [
     "linux/amd64",
     "linux/arm64"
   ],
   "sizes_mb": {
     "amd64": "90.3",
-    "arm64": "259.8"
+    "arm64": "259.9"
   },
   "signed": true,
   "slsa_provenance": true,
   "components": {
-    "NGINX": "1.30.8",
+    "NGINX": "1.30.9",
     "ngx_brotli": "53e0fb5",
     "PHP-FPM": "8.4.28",
     "Base OS": "Debian 13.8 (trixie-slim)"
@@ -25,10 +25,10 @@
   "base_image": "debian:trixie-slim",
   "base_digest": "sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0",
   "debian_version": "13.8",
-  "build_date": "2026-12-08",
-  "built_at_utc": "2026-12-08T15:50:37Z",
-  "image_digest": "dgcosenza/nginx@sha256:780fc38452da8dc5cceaa4074ca0af90951a8328c17259f5bb35037aa4e8c3c5",
-  "ghcr_digest": "ghcr.io/dgcosenza/nginx@sha256:780fc38452da8dc5cceaa4074ca0af90951a8328c17259f5bb35037aa4e8c3c5",
+  "build_date": "2026-12-09",
+  "built_at_utc": "2026-12-09T18:19:20Z",
+  "image_digest": "dgcosenza/nginx@sha256:eb8483d1c397642381cc57f6d4d6be602f083c2ce64b0751e9e89d2b20e12396",
+  "ghcr_digest": "ghcr.io/dgcosenza/nginx@sha256:eb8483d1c397642381cc57f6d4d6be602f083c2ce64b0751e9e89d2b20e12396",
   "fixable_critical_high": 0,
   "unfixed_cves": [
     "CVE-2025-69720",
