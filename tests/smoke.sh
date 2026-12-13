@@ -51,7 +51,7 @@ fi
 # Wait for HTTPS 200 on container loopback
 READY=0
 for _ in $(seq 1 30); do
-  if ! docker ps -q --filter "name=^/${NAME}$" | grep -q .; then
+  if [ -z "$(docker ps -q --filter "name=^/${NAME}$")" ]; then
     echo "ERROR: nginx container exited prematurely:" >&2
     docker logs "$NAME" >&2 || true
     exit 1
@@ -74,14 +74,14 @@ PID1_COMM="$(docker exec "$NAME" cat /proc/1/comm)"
 test "$PID1_COMM" = "tini"
 
 # Verify nginx workers and php-fpm workers run as non-root abc (UID 1000)
-docker exec "$NAME" ps -eo user,comm | grep -qE '^abc[[:space:]]+nginx$'
-docker exec "$NAME" ps -eo user,comm | grep -qE '^abc[[:space:]]+php-fpm8\.4$'
+docker exec "$NAME" ps -eo user,comm | grep -E '^abc[[:space:]]+nginx$' >/dev/null
+docker exec "$NAME" ps -eo user,comm | grep -E '^abc[[:space:]]+php-fpm8\.4$' >/dev/null
 
 # Verify brotli compression works (create a >512B static file inside /config/www and request Accept-Encoding: br)
 docker exec "$NAME" sh -c 'python3 -c "print(\"brotli-test-payload \" * 60)" 2>/dev/null || awk "BEGIN{for(i=0;i<60;i++) printf \"brotli-test-payload \"; print \"\"}"' \
   | docker exec -i "$NAME" sh -c 'cat > /config/www/brotli.txt && chown abc:abc /config/www/brotli.txt'
 BR_HDR="$(curl -skI -H 'Accept-Encoding: br' https://127.0.0.1:18443/brotli.txt | tr -d '\r')"
-printf '%s\n' "$BR_HDR" | grep -qi '^content-encoding: br'
+grep -qi '^content-encoding: br' <<< "$BR_HDR"
 
 # Verify PHP 8.4 FPM executes scripts on 127.0.0.1:9000
 docker exec -i "$NAME" sh -c 'cat > /config/www/smoke.php && chown abc:abc /config/www/smoke.php' <<'PHP'
@@ -91,7 +91,7 @@ echo 'PHP-OK:' . PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
 PHP
 PHP_OUT="$(curl -fsSk https://127.0.0.1:18443/smoke.php)"
 echo "PHP response: ${PHP_OUT}"
-printf '%s' "$PHP_OUT" | grep -q '^PHP-OK:8\.4'
+grep -q '^PHP-OK:8\.4' <<< "$PHP_OUT"
 
 # Run exact container healthcheck command
 docker exec "$NAME" sh -c "curl -sk -o /dev/null -w '%{http_code}' --max-time 5 https://127.0.0.1/ | grep -qE '^(200|301|302|401)$'"

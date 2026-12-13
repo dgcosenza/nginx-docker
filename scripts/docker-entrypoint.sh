@@ -108,7 +108,7 @@ PHP_PID=$!
 
 # Optional config auto-reload watcher (AUTO_RELOAD=true or DOCKER_MODS containing auto-reload)
 WATCH_PID=""
-if [ "${AUTO_RELOAD:-false}" = "true" ] || printf '%s' "${DOCKER_MODS:-}" | grep -qi 'auto-reload'; then
+if [ "${AUTO_RELOAD:-false}" = "true" ] || grep -qi 'auto-reload' <<< "${DOCKER_MODS:-}"; then
   (
     while inotifywait -q -r -e close_write,moved_to,create,delete /config/nginx >/dev/null 2>&1; do
       sleep 1
