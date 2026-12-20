@@ -29,6 +29,7 @@
 [![Upstream License](https://img.shields.io/badge/upstream-BSD--2--Clause-green?logo=opensourceinitiative&logoColor=white)](https://github.com/nginx/nginx/blob/master/docs/text/LICENSE)
 [![GitHub Issues](https://img.shields.io/github/issues/dgcosenza/nginx-docker?logo=github)](https://github.com/dgcosenza/nginx-docker/issues)
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
+[![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
 A source-built **NGINX** (stable 1.30.x with **HTTP/3**, **Brotli**, and **PHP 8.4 FPM**) container image on **Debian 13 (`trixie-slim`)** with drop-in `/config` layout compatibility, maintained by **Daniel G. Cosenza from FNX Labs**.
 
@@ -86,6 +87,8 @@ Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/
 | `sha-<short>` | **Immutable** | Packaging repository Git commit tag. |
 | `<version>` (e.g. `1.30.8`) | Moving | Latest verified Debian 13 rebuild of that NGINX release. |
 | `latest` | Moving | Latest verified build tracking the newest official stable NGINX release. |
+
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 
 **Production pinning:** Pin by registry digest rather than pulling unpinned `:latest`:
 
