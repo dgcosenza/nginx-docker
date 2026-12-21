@@ -12,11 +12,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ### Automated Daily Build
 - Verified components: NGINX `1.30.9`, ngx_brotli `53e0fb5`, PHP-FPM `8.4.29`, Base OS `Debian 13.8 (trixie-slim)`.
 - Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
-- Upstream changes:
-  - Refreshed debian:trixie-slim base image digest.
+- Upstream status: no new upstream release since previous build; refreshed base OS and dependencies.
 - Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (32 upstream-unfixed).
-- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/nginx@sha256:3a2658e10533a88ad4c79fa6f9bf5184c96c77fe2b7053ccdaad812e43eb643a` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
-
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/nginx@sha256:40d86546b21ccf845aee2914931cf87b5c4db98b5c004349f89f42c3b02e5033` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
 ---
 
 ## [1.30.9] — 2026-12-20
