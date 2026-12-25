@@ -7,6 +7,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Mai
 ---
 <!-- changelog:auto -->
 
+## [1.30.9] — 2026-12-25
+
+### Automated Daily Build
+- Verified components: NGINX `1.30.9`, ngx_brotli `53e0fb5`, PHP-FPM `8.4.29`, Base OS `Debian 13.8 (trixie-slim)`.
+- Architectures verified: `linux/amd64, linux/arm64` (native smoke tests + Dive efficiency gate).
+- Upstream status: no new upstream release since previous build; refreshed base OS and dependencies.
+- Vulnerability gate: **0 fixable findings of any severity** in Trivy and Grype (SBOM scan) (35 upstream-unfixed).
+- Published multi-arch digest (Docker Hub + GHCR + GitLab): `dgcosenza/nginx@sha256:c24e26d0819e4a25d3a2c2e07b1ec84db0ba0ae613e5a3ebb7d0f3c9beb1df4c` (Cosign OIDC signed + SPDX/CycloneDX SBOM + SLSA L3 provenance).
+
+---
+
 ## [1.30.9] — 2026-12-24
 
 ### Automated Daily Build
