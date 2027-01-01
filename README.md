@@ -1,4 +1,4 @@
-# NGINX + Brotli + PHP 8.4 FPM — Debian 13 (trixie-slim) Image
+# NGINX + Brotli + PHP 8.4 FPM - Debian 13 (trixie-slim) Image
 
 [![Daily CI](https://github.com/dgcosenza/nginx-docker/actions/workflows/daily.yml/badge.svg)](https://github.com/dgcosenza/nginx-docker/actions/workflows/daily.yml)
 [![OpenSSF Scorecard Workflow](https://github.com/dgcosenza/nginx-docker/actions/workflows/scorecard.yml/badge.svg)](https://github.com/dgcosenza/nginx-docker/actions/workflows/scorecard.yml)
@@ -31,6 +31,8 @@
 [![FNX Labs Catalog](https://img.shields.io/badge/catalog-FNX%20Labs-0b1020?logo=githubpages&logoColor=white)](https://dgcosenza.github.io/)
 [![Retention Policy](https://img.shields.io/endpoint?url=https%3A%2F%2Fdgcosenza.github.io%2Fbadges%2Fcatalog%2Fretention.json)](https://dgcosenza.github.io/#retention-policy)
 
+> **What it is for (Web & Reverse Proxy):** High-performance web server, reverse proxy, and PHP 8.4 FPM application stack compiled from source with HTTP/3 (QUIC), Brotli compression, and headers-more.
+
 A source-built **NGINX** (stable 1.30.x with **HTTP/3**, **Brotli**, and **PHP 8.4 FPM**) container image on **Debian 13 (`trixie-slim`)** with drop-in `/config` layout compatibility, maintained by **Daniel G. Cosenza from FNX Labs**.
 
 - **Docker Hub:** [`dgcosenza/nginx`](https://hub.docker.com/r/dgcosenza/nginx)
@@ -48,7 +50,7 @@ A source-built **NGINX** (stable 1.30.x with **HTTP/3**, **Brotli**, and **PHP 8
 
 - **Drop-in `/config` compatibility:** Preserves `PUID`/`PGID` (user `abc`), `/config/nginx/nginx.conf` (included from `/etc/nginx/nginx.conf`), `/config/nginx/site-confs/*.conf`, `/config/nginx/ssl.conf`, `/config/keys/cert.{crt,key}`, `/config/php/php-local.ini`, `/config/php/www2.conf`, `/config/log/`, and `/config/www/`.
 - **Built-in Brotli & PHP-FPM:** Ships `/etc/nginx/modules/10_http_brotli.conf` (`ngx_http_brotli_filter_module.so` + `ngx_http_brotli_static_module.so`) and `php-fpm8.4` listening on `127.0.0.1:9000` with common extensions (`apcu`, `bcmath`, `bz2`, `curl`, `gd`, `gmp`, `igbinary`, `intl`, `ldap`, `mbstring`, `memcached`, `msgpack`, `mysql`, `pgsql`, `redis`, `soap`, `sqlite3`, `xml`, `xsl`, `zip`).
-- **Built-in config auto-reload:** Enable `AUTO_RELOAD=true` (or keep `DOCKER_MODS=linuxserver/mods:swag-auto-reload`) to watch `/config/nginx` via `inotifywait` and reload NGINX automatically after `nginx -t` validation — no external runtime mod downloads needed.
+- **Built-in config auto-reload:** Enable `AUTO_RELOAD=true` (or keep `DOCKER_MODS=linuxserver/mods:swag-auto-reload`) to watch `/config/nginx` via `inotifywait` and reload NGINX automatically after `nginx -t` validation - no external runtime mod downloads needed.
 - **Hardened & CVE-gated (all severities with a fix):** Runs with `tini` as PID 1, compatible with `security_opt: no-new-privileges:true`, workers run as non-root `abc`, and every daily build enforces **0 fixable findings of any severity** in both Trivy and Grype.
 
 ---
@@ -85,7 +87,7 @@ Identical signed multi-arch digests are published to **Docker Hub** (`dgcosenza/
 | `<version>` (e.g. `1.30.8`) | Moving | Latest verified Debian 13 rebuild of that NGINX release. |
 | `latest` | Moving | Latest verified build tracking the newest official stable NGINX release. |
 
-**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays — see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
+**Retention policy:** Floating/series tags (`latest`, version series) and GitHub Releases are kept indefinitely; current + 2 prior upstream versions are protected; daily `*-YYYYMMDD` snapshots are retained for **30 days** (min 14) and `sha-*` tags for **14 days** (min 7), pruned weekly on Sundays - see the [FNX Labs Retention & Cleanup Policy](https://dgcosenza.github.io/#retention-policy).
 
 **Production pinning:** Pin by registry digest rather than pulling unpinned `:latest`:
 
@@ -300,7 +302,7 @@ docker buildx build \
 
 This repository follows a clear packaging-vs-upstream license split:
 
-- **Container packaging, scripts, CI workflows, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/nginx-docker/blob/main/LICENSE) — copyright **Daniel G. Cosenza from FNX Labs**.
-- **Bundled upstream software — NGINX (`nginx/nginx`, plus `google/ngx_brotli` and Debian 13 PHP 8.4) (`upstream: BSD-2-Clause`):** [NGINX](https://nginx.org/) and [`google/ngx_brotli`](https://github.com/google/ngx_brotli) are licensed under the [2-Clause BSD License (`BSD-2-Clause`)](https://github.com/nginx/nginx/blob/master/docs/text/LICENSE); PHP 8.4 is licensed under the PHP License v3.01.
+- **Container packaging, scripts, CI workflows, and documentation (`packaging: MIT`):** Licensed under the [MIT License](https://github.com/dgcosenza/nginx-docker/blob/main/LICENSE) - copyright **Daniel G. Cosenza from FNX Labs**.
+- **Bundled upstream software - NGINX (`nginx/nginx`, plus `google/ngx_brotli` and Debian 13 PHP 8.4) (`upstream: BSD-2-Clause`):** [NGINX](https://nginx.org/) and [`google/ngx_brotli`](https://github.com/google/ngx_brotli) are licensed under the [2-Clause BSD License (`BSD-2-Clause`)](https://github.com/nginx/nginx/blob/master/docs/text/LICENSE); PHP 8.4 is licensed under the PHP License v3.01.
 
 Full third-party notices are maintained in [`THIRD-PARTY-NOTICES.md`](https://github.com/dgcosenza/nginx-docker/blob/main/THIRD-PARTY-NOTICES.md). Release history is maintained in [`CHANGELOG.md`](https://github.com/dgcosenza/nginx-docker/blob/main/CHANGELOG.md).
