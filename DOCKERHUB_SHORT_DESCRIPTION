@@ -1,1 +1,1 @@
-Source-built NGINX 1.30 + Brotli + PHP 8.4 FPM on Debian 13, /config parity, 0 fixable CVEs.
+Source-built NGINX (HTTP/3, Brotli) + PHP 8.4 FPM web server & proxy. Hardened Debian 13, 0 CVEs.
